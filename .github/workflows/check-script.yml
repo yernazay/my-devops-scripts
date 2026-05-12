@@ -1,0 +1,18 @@
+name: Check my Bash script
+
+on:
+  push:
+    branches: [ "master" ]
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run a syntax check
+        run: bash -n backup.sh
+        
+      - name: Success message
+        run: echo "Скрипт успешно прошел проверку синтаксиса!"
